@@ -1,0 +1,15 @@
+{
+  "custom_nodes": [
+    {
+      "id": "zz11-node-221",
+      "author": "zz",
+      "title": "zz11-node-221",
+      "reference": "https://github.com/daiqinzhengedu/zz11-node-221",
+      "files": [
+        "https://github.com/daiqinzhengedu/zz11-node-221"
+      ],
+      "install_type": "git-clone",
+      "description": "zz11 fixture"
+    }
+  ]
+}
