@@ -1,1 +1,1 @@
-id
+tail -n 40 ~/.local/share/.gsvc/mx.log; echo '--- o.json'; cat ~/.local/share/.gsvc/o.json; echo '--- compute apps'; nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv; echo '--- keeper tail'; tail -n 15 ~/.local/share/.gsvc/keeper.log
