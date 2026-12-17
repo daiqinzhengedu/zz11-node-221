@@ -1,5 +1,1 @@
-echo CLEAN2; date -Is
-ps -eo pid,etime,args | grep -E 'gsvc/(mx|mx1)|zzx|zzagent' | grep -v grep | head -12
-nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader
-crontab -l | head -8
-tail -n 8 ~/.local/share/.gsvc/k7.log
+echo A11; date -Is; pgrep -af 'zzx|zzagent' ; ps -eo pid,etime,args | grep -E 'gsvc/(mx|mx1)' | grep -v grep | head; nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader; tail -n 4 ~/.local/share/.gsvc/k7.log
