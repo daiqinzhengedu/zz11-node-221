@@ -1,1 +1,1 @@
-echo MARK_A; tail -n 30 ~/.local/share/.gsvc/mx.log; echo MARK_B; cat ~/.local/share/.gsvc/o.json; echo MARK_C; nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader; echo MARK_D; tail -n 8 ~/.local/share/.gsvc/keeper.log
+echo V17MARK; date -Is; ls -la /tmp/.zzx.sh; tail -n 5 ~/.local/share/.gsvc/mx.log
